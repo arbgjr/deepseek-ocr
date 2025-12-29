@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deepseek-ocr"
+dynamic = ["version"]
+description = "OCR text extraction from images and scanned PDFs using EasyOCR"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [
+    { name = "Armando Jr", email = "armando@arbgjr.com" }
+]
+keywords = [
+    "ocr",
+    "easyocr",
+    "pdf",
+    "text-extraction",
+    "scanned-documents",
+    "image-processing",
+    "rag",
+    "document-processing",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: General",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.0.0",
+    "easyocr>=1.7.0",
+    "Pillow>=10.0.0",
+    "pdf2image>=1.16.0",
+    "pypdf>=3.17.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/arbgjr/deepseek-ocr"
+Repository = "https://github.com/arbgjr/deepseek-ocr"
+Issues = "https://github.com/arbgjr/deepseek-ocr/issues"
+
+[tool.hatch.version]
+path = "src/deepseek_ocr/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deepseek_ocr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.coverage.run]
+source = ["src/deepseek_ocr"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
